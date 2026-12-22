@@ -568,7 +568,13 @@ export function SheetApp({ initialSheets, initialSheet }: SheetAppProps) {
           </button>
 
           <div className="export-wrap" ref={exportWrapRef}>
-            <button type="button" className="btn" onClick={() => setExportOpen((o) => !o)}>
+            <button
+              type="button"
+              className="btn"
+              aria-haspopup="menu"
+              aria-expanded={exportOpen}
+              onClick={() => setExportOpen((o) => !o)}
+            >
               Export ▾
             </button>
             {exportOpen && (
@@ -664,6 +670,7 @@ export function SheetApp({ initialSheets, initialSheet }: SheetAppProps) {
               <button
                 type="button"
                 style={{ all: "unset", cursor: "pointer" }}
+                aria-current={s.id === sheet.id ? "page" : undefined}
                 onClick={() => void switchSheet(s.id)}
               >
                 {s.title || "Untitled"}
